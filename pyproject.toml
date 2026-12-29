@@ -1,0 +1,85 @@
+[project]
+name = "agentic-platform"
+version = "0.1.0"
+description = "Multi-Agent Platform: coordinator + six MCP-backed agents on FastAPI"
+readme = "README.md"
+requires-python = "==3.12.*"
+dependencies = [
+    "fastapi>=0.135,<0.169",
+    "uvicorn>=0.30,<0.59",
+    "pydantic>=2.7,<2.15",
+    "pydantic-settings>=2.2,<2.17",
+    "python-dotenv>=1.0,<2",
+    "python-multipart>=0.0.9",
+    "pyjwt>=2.8,<3",
+    "pypdf>=4,<8",
+    "mcp>=1.0,<2",
+    "httpx>=0.27,<1",
+    "anyio>=4",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0,<10.0",
+    "pytest-asyncio>=0.23,<0.25",
+    "ruff>=0.8,<0.18",
+    "mypy>=1.8,<2",
+]
+
+[tool.pytest.ini_options]
+pythonpath = "."
+testpaths = ["tests/unit", "tests/contract", "tests/integration", "tests/e2e"]
+asyncio_mode = "auto"
+
+[tool.setuptools]
+packages = ["agentic_platform", "agentic_platform.api", "agentic_platform.coordinator", "agentic_platform.llm", "agentic_platform.llm.providers", "agentic_platform.security", "agentic_platform.session", "mcp_servers"]
+
+[tool.setuptools.package-data]
+"agentic_platform.coordinator" = ["prompts/*.txt"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["agentic_platform", "tests/unit", "tests/contract", "tests/integration", "tests/e2e"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["agentic_platform", "mcp_servers"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes
+    "I",    # isort import sorting
+    "N",    # pep8-naming
+    "UP",   # pyupgrade
+    "B",    # flake8-bugbear
+    "C4",   # flake8-comprehensions
+    "DTZ",  # flake8-datetimez
+    "PLE",  # pylint error
+    "PLW",  # pylint warning
+    "PLR",  # pylint refactor
+    "PERF", # pylint performance
+    "TRY",  # tryceratops
+    "FLY",  # flake8-type-checking
+    "ICN",  # import-consistent-naming
+    "ISC",  # implicit-str-concat
+]
+ignore = [
+    "E501",   # line too long (formatted by ruff format)
+    "B008",   # function call in default argument
+    "N802",   # uppercase function name (keep for test helpers)
+    "N806",   # lowercase constant name (keep for test fixtures)
+    "N815",   # uppercase variable in class scope
+    "N817",   # uppercase variable in function scope
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_ignores = true
+disallow_any_generics = true
