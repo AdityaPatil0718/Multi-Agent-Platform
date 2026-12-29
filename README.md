@@ -19,6 +19,10 @@ pip install -r requirements.txt
 cp .env.example .env        # then set GEMINI_API_KEY and JWT_SECRET_KEY
 uvicorn agentic_platform.main:app --host 127.0.0.1 --port 8000
 ```
+## Generate JWT key
+```bash
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+```
 
 Open http://127.0.0.1:8000 and sign in with any username.
 To try it without an API key, set `LLM_PROVIDER=fake` (it only echoes).
